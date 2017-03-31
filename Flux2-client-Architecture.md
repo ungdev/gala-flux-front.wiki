@@ -78,3 +78,35 @@ Then the component update his state.
 
 When the user clicks on "logout", it trigger an action directly, because we don't need to tell it to the server. In the logout action, we remove the JWT from the localStorage, and dispatch the logout event. The store catched it and set the jwt to null. Then, the component update his state.
 
+## Flux and real time
+
+You can init a store (request the data) and listen socket events (update, create, delete) directly from a component.
+But what if you use this store in many component ?  
+
+Write an **_init** method which fill the Store and listen socket events.
+
+Example with TeamStore :
+```
+    /**
+     * init the store : get the existing teams and
+     * listen to webSocket events about Team model
+     */
+    _init() {
+        // fill the teams attribute
+        TeamService.getTeams((error, result) => {   
+            if (error) {
+                console.log("get teams error : ", err);
+            } else {
+                this.teams = result;
+            }
+        });
+        // listen model changes
+        io.socket.on('team', this._handleTeamEvents);
+    }
+```
+
+For example, you can call this method :
+- After an action ("SAVE_JWT" for example, see TeamStore)
+- From a component, on componentDidMount
+
+In the components which read data from this store, you just have to listen changes to update the component state.
