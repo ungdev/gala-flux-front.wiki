@@ -80,10 +80,9 @@ When the user clicks on "logout", it trigger an action directly, because we don'
 
 ## Flux and real time
 
-You can init a store (request the data) and listen socket events (update, create, delete) directly from a component.
-But what if you use this store in many component ?  
+You can init a store (request the data) by calling the service directly in the component. But what if you use this store in many component ? It will make a request each time a component using this store is mounted, and each component will be re-rendered !
 
-Write an **_init** method which fill the Store and listen socket events.
+To avoid this, write an **_init** method which fill the Store and listen socket events.
 
 Example with TeamStore :
 ```
